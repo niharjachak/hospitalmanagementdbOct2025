@@ -26,4 +26,39 @@ public class DoctorController {
         return doctorService.getAllDoctors();
     }
 
+    @GetMapping("/getById/{doctId}")
+    public Doctor getDoctorById(@PathVariable int doctId){
+        Doctor doctor = doctorService.getDoctorById(doctId);
+        return doctor;
+    }
+
+
+    @GetMapping("/count")
+    public String countDoctors(){
+
+        return doctorService.countDoctors();
+    }
+
+    @DeleteMapping("/deleteById/{doctId}")
+    public String deleteDoctorById(@PathVariable  int doctId){
+        return doctorService.deleteDoctorById(doctId);
+
+    }
+    @PutMapping("/updatePut/{doctId}")
+    public String updateDcotorUsingPut(@PathVariable int doctId ,@RequestBody Doctor newDoctRequest){
+
+        return doctorService.updateDoctorUsingPut(doctId,newDoctRequest);
+    }
+
+
+    //RequestParam is preferred for passing data /parameters promoting security as id should not be
+    //visible in url
+    @PatchMapping("/updatePatch/{doctId}")
+    public String updateDcotorUsingPatch(@PathVariable int doctId ,@RequestParam String newEmail){
+
+        return doctorService.updateDoctorUsingPatch(doctId,newEmail);
+    }
+
+
 }
+

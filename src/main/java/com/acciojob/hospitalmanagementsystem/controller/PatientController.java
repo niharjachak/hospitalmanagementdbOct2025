@@ -25,4 +25,33 @@ public class PatientController {
         return patientService.getAllPatients();
     }
 
+    @GetMapping("/getById/{patientId}")
+    public Patient getPatientById(@PathVariable int patientId){
+        return patientService.getPatientById(patientId);
+    }
+
+
+    @DeleteMapping("/deleteById/{patientId}")
+    public String deletePatientById(@PathVariable  int patientId){
+        return patientService.deletePatientById(patientId);
+    }
+
+    @PutMapping("updatePut/{patientId}")
+    public String updatePatientUsingPut(@PathVariable int patientId, @RequestBody Patient patientUpdate){
+        return patientService.updatePatientUsingPut(patientId,patientUpdate);
+    }
+
+    @PatchMapping("/updatePatch/{patientId}")
+    public String updatePatientUsingPatch(@PathVariable int patientId, @RequestParam String diseaseName,
+                                          @RequestParam boolean isAdmitted){
+
+        return patientService.updatePatientUsingPatch(patientId,diseaseName,isAdmitted);
+    }
+
+    @GetMapping("/count")
+    public String countPatients(){
+        return patientService.countPatients();
+    }
+
+
 }
